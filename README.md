@@ -18,4 +18,5 @@ The Movies dataset, Jev runs and offline routing analysis are complete. The stro
 - [Aggregate results](results.json)
 - [Scored CSV schema](SCHEMA.md)
 
-The row-level data and team handoff are shared separately, not in this public repository.
+- [Handoff and offline verification](HANDOFF.md)
+- [Scored Movies results](movies_positive.csv)

@@ -12,3 +12,6 @@ movie-splits.json
 movie-preparation-verification.json
 LATEST.txt
 run-summary.json
+
+!/movies_positive.csv
+!/movies_provenance.zip

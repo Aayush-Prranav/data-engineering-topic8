@@ -6,10 +6,10 @@ Can Jev's confidence identify reviews worth sending to a stronger model? On 1,14
 
 ## Verify the results offline
 
-Use Python 3.11 or later. All scripts use the standard library. Obtain the original scored `movies_positive.csv` from the private project archive, keep it outside the repository, and run this command from the repository root. The examples use a sibling directory named `private`.
+Use Python 3.11 or later. From the repository root, verify the included text-free [scored CSV](movies_positive.csv). All scripts use the standard library.
 
 ```sh
-python -B analyze.py --verify ../private/movies_positive.csv
+python -B analyze.py --verify movies_positive.csv
 ```
 
 The command checks the original CSV's SHA-256, reconstructs the frozen manifest from its row identities, groups, labels and text hashes, and checks the decisions and stored confidence. It recomputes each split's results, compares the full report with `results.json`, and prints the matching JSON. Verification needs only the scored export. [Aggregate results](results.json) · [Scored CSV schema](SCHEMA.md)
@@ -59,10 +59,10 @@ python -B collector/run.py --manifest ../private/prepared/movies_frozen.csv --in
 
 Run the same command with `--stage calibration`, then `--stage validation`, then `--stage test`. The first 16 rows count toward calibration. Reuse the same ledger across stages and on restart. Each live stage asks for an allowance ceiling and reads the key at a hidden prompt. Confirm that Extra Usage is off in the Go console. The test stage also asks you to confirm the locked rule.
 
-Omit `--stage` to export an existing ledger offline. `LATEST.txt` in the snapshot directory names the subdirectory containing `movies_positive.csv`, the text-free observations and a run summary. Keep these row-level outputs private. For a newly collected, complete export, run `python -B analyze.py PATH/TO/movies_positive.csv` to compute that run's metrics.
+Omit `--stage` to export an existing ledger offline. `LATEST.txt` in the snapshot directory names the subdirectory containing `movies_positive.csv`, the text-free observations and a run summary. The repository includes the verified Movies export. Keep local run logs and raw inputs out of Git. For a newly collected, complete export, run `python -B analyze.py PATH/TO/movies_positive.csv` to compute that run's metrics.
 
 ## Data sources and release scope
 
 Jiale Lao and colleagues developed SemBench. Its Movies scenario uses andrezaza's distribution of Rotten Tomatoes reviews. The public release includes the project scripts, schema and measured aggregates. [SemBench paper](https://arxiv.org/abs/2511.01716) · [Pinned Movies preparation](https://github.com/SemBench/SemBench/blob/c4b2bcff3a5907148f504cfb6faea4c6d3f90e8f/src/scenario/movie/preparation/generate_data.py)
 
-SemBench says the Movies data retain their upstream license. The Kaggle listing identifies CC0, which covers rights held by the party making the dedication. Rotten Tomatoes also has terms for its content. We could not verify permission to redistribute the joined October rows, so review text, labels by record, model outputs by record and the ledger stay local. [Kaggle listing](https://www.kaggle.com/datasets/andrezaza/clapper-massive-rotten-tomatoes-movies-and-reviews) · [SemBench license clarification](https://github.com/SemBench/SemBench/issues/16) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [Rotten Tomatoes terms](https://www.rottentomatoes.com/policies/terms-of-use)
+This repository includes the experiment’s text-free Movies results and provenance, not review text or provider logs. See the [handoff](HANDOFF.md) for the file list and what remains to be measured.
