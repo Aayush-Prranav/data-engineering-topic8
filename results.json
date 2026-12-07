@@ -1,0 +1,87 @@
+{
+  "csv_sha256": "e9907d064e624ebf272f9380e63a7aaaef5f44fe75fa9d4085df0e23f095ae8a",
+  "folds": {
+    "calibration": {
+      "n": 361,
+      "tp": 254,
+      "fp": 4,
+      "fn": 25,
+      "tn": 78,
+      "precision": 0.9844961240310077,
+      "recall": 0.910394265232975,
+      "f1": 0.9459962756052142,
+      "median_call_seconds": 0.17199999999138527,
+      "routing": {
+        "0.90": {
+          "routed": 166,
+          "routed_errors": 28,
+          "accepted": 195,
+          "accepted_errors": 1
+        },
+        "0.80": {
+          "routed": 115,
+          "routed_errors": 25,
+          "accepted": 246,
+          "accepted_errors": 4
+        }
+      }
+    },
+    "validation": {
+      "n": 360,
+      "tp": 274,
+      "fp": 2,
+      "fn": 25,
+      "tn": 59,
+      "precision": 0.9927536231884058,
+      "recall": 0.9163879598662207,
+      "f1": 0.9530434782608695,
+      "median_call_seconds": 0.15700000000651926,
+      "routing": {
+        "0.90": {
+          "routed": 152,
+          "routed_errors": 24,
+          "accepted": 208,
+          "accepted_errors": 3
+        },
+        "0.80": {
+          "routed": 96,
+          "routed_errors": 16,
+          "accepted": 264,
+          "accepted_errors": 11
+        }
+      }
+    },
+    "test": {
+      "n": 1143,
+      "tp": 766,
+      "fp": 26,
+      "fn": 73,
+      "tn": 278,
+      "precision": 0.9671717171717171,
+      "recall": 0.9129916567342073,
+      "f1": 0.9393010423053342,
+      "median_call_seconds": 0.17199999999138527,
+      "routing": {
+        "0.90": {
+          "routed": 498,
+          "routed_errors": 87,
+          "accepted": 645,
+          "accepted_errors": 12
+        },
+        "0.80": {
+          "routed": 320,
+          "routed_errors": 71,
+          "accepted": 823,
+          "accepted_errors": 28
+        }
+      }
+    }
+  },
+  "telemetry_totals": {
+    "jev_input_tokens": "573589",
+    "jev_output_tokens": "39144",
+    "jev_cost_usd": "0",
+    "jev_list_cost_usd": "0.02409056",
+    "jev_allowance_usd": "0.14454425"
+  }
+}

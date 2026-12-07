@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+private/
+.env
+.env.*
+*.csv
+*.jsonl
+*.zip
+*.sqlite*
+*.db
+movie-splits.json
+movie-preparation-verification.json
+LATEST.txt
+run-summary.json
