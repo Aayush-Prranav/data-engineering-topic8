@@ -23,6 +23,18 @@ DeepSeek V4 Flash, Claude Haiku 4.5, and Sonnet 5.5 asked the original question 
 
 See [out/compare/compare.md](out/compare/compare.md) for the full comparison, and one folder per model under `out/` for the details.
 
+## Slide charts
+
+`partb/out/slides/` has five 16:9 charts for the presentation:
+
+1. Quality and cost
+2. The routing curve
+3. Each fallback model alone
+4. Jev's error rate by confidence
+5. What each fallback fixes and breaks
+
+Rebuild them with `python -B partb/make_slide_charts.py`.
+
 ## Reproduce the tables offline
 
 You need Python 3.10 or later, plus `numpy`, `pandas` and `matplotlib`. Run every command from the repository root. None of these commands makes an API call.
