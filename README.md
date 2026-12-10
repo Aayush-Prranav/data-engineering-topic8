@@ -12,11 +12,16 @@ Semantic filters find records by meaning rather than keywords. Running a strong 
 
 ## Current status
 
-The Movies dataset, Jev runs and offline routing analysis are complete. The strong-model fallback and matched-quality cost comparison are not yet complete.
+Both parts are complete.
+
+- **Part A:** the Movies dataset, the Jev runs and the offline routing analysis.
+- **Part B:** the stronger-model fallback with DeepSeek V4 Flash, Claude Haiku 4.5 and Claude Sonnet 5.5. It covers the cascade, the router comparison and the matched-quality analysis.
+
+The stronger model was chosen on validation: Claude Sonnet 5.5, asked whether the critic gave the film an overall positive (Fresh) rating. On test, the cascade at `confidence < 0.90` sends 44% of reviews to it and reaches 95.35 F1. Jev alone reaches 93.90, and Sonnet alone 95.55 at 1.7 times the cascade's cost.
 
 - [Part A: data, Jev pipeline and results](PART_A.md)
-- [Aggregate results](results.json)
+- [Part B: stronger models, cascade and comparison](partb/README.md)
+- [Aggregate results](results.json) · [Model comparison](partb/out/compare/compare.md)
 - [Scored CSV schema](SCHEMA.md)
-
 - [Handoff and offline verification](HANDOFF.md)
 - [Scored Movies results](movies_positive.csv)

@@ -1,0 +1,382 @@
+{
+  "strong_model": "oracle (always correct)",
+  "n_test": 1143,
+  "n_validation": 360,
+  "systems": [
+    {
+      "system": "Jev alone",
+      "precision": 96.72,
+      "recall": 91.3,
+      "f1": 93.93,
+      "accuracy": 91.34,
+      "strong_calls": 0,
+      "strong_calls_pct": 0.0,
+      "total_cost_usd": 0.01482,
+      "sequential_call_seconds": 217.3
+    },
+    {
+      "system": "Strong alone",
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "accuracy": 100.0,
+      "strong_calls": 1143,
+      "strong_calls_pct": 100.0,
+      "total_cost_usd": null,
+      "sequential_call_seconds": null
+    },
+    {
+      "system": "Cascade (conf < 0.90)",
+      "precision": 99.76,
+      "recall": 98.81,
+      "f1": 99.28,
+      "accuracy": 98.95,
+      "strong_calls": 498,
+      "strong_calls_pct": 43.6,
+      "total_cost_usd": null,
+      "sequential_call_seconds": null
+    },
+    {
+      "system": "Cascade (conf < 0.80)",
+      "precision": 99.39,
+      "recall": 97.26,
+      "f1": 98.31,
+      "accuracy": 97.55,
+      "strong_calls": 320,
+      "strong_calls_pct": 28.0,
+      "total_cost_usd": null,
+      "sequential_call_seconds": null
+    }
+  ],
+  "routed_0.90": {
+    "routed": 498,
+    "jev_errors_routed": 87,
+    "fixed_by_strong": 87,
+    "broken_by_strong": 0,
+    "jev_errors_kept": 12
+  },
+  "agreement": {
+    "jev_errors": 99,
+    "strong_errors": 0,
+    "both_wrong": 0,
+    "disagreements": 99,
+    "disagreements_strong_right": 99,
+    "agreement_rate": 0.9133858267716536
+  },
+  "matched_quality": [
+    {
+      "delta_f1_points": 0.0,
+      "goal_val_f1": 1.0,
+      "goal_test_f1": 1.0,
+      "Jev raw confidence": {
+        "threshold": 0.98,
+        "calls": 957,
+        "f1": 0.9994044073853484,
+        "met": false
+      },
+      "Jev + Platt (fit on calibration)": {
+        "threshold": 0.9958,
+        "calls": 620,
+        "f1": 0.9988095238095238,
+        "met": false
+      },
+      "Jev two-sided (lo<p<hi)": {
+        "threshold": [
+          0.02,
+          0.88
+        ],
+        "calls": 620,
+        "f1": 0.9988095238095238,
+        "met": false
+      },
+      "Random (same calls)": {
+        "calls": 957,
+        "f1": 0.99064483090121,
+        "met_rate": 0.0
+      }
+    },
+    {
+      "delta_f1_points": 0.25,
+      "goal_val_f1": 0.9975,
+      "goal_test_f1": 0.9975,
+      "Jev raw confidence": {
+        "threshold": 0.98,
+        "calls": 957,
+        "f1": 0.9994044073853484,
+        "met": true
+      },
+      "Jev + Platt (fit on calibration)": {
+        "threshold": 0.995,
+        "calls": 597,
+        "f1": 0.9976218787158145,
+        "met": true
+      },
+      "Jev two-sided (lo<p<hi)": {
+        "threshold": [
+          0.02,
+          0.58
+        ],
+        "calls": 357,
+        "f1": 0.991725768321513,
+        "met": false
+      },
+      "Random (same calls)": {
+        "calls": 957,
+        "f1": 0.9906240477444791,
+        "met_rate": 0.0
+      }
+    },
+    {
+      "delta_f1_points": 0.5,
+      "goal_val_f1": 0.995,
+      "goal_test_f1": 0.995,
+      "Jev raw confidence": {
+        "threshold": 0.92,
+        "calls": 553,
+        "f1": 0.995221027479092,
+        "met": true
+      },
+      "Jev + Platt (fit on calibration)": {
+        "threshold": 0.995,
+        "calls": 597,
+        "f1": 0.9976218787158145,
+        "met": true
+      },
+      "Jev two-sided (lo<p<hi)": {
+        "threshold": [
+          0.02,
+          0.5
+        ],
+        "calls": 311,
+        "f1": 0.9847417840375586,
+        "met": false
+      },
+      "Random (same calls)": {
+        "calls": 553,
+        "f1": 0.969048900847731,
+        "met_rate": 0.0
+      }
+    },
+    {
+      "delta_f1_points": 1.0,
+      "goal_val_f1": 0.99,
+      "goal_test_f1": 0.99,
+      "Jev raw confidence": {
+        "threshold": 0.88,
+        "calls": 458,
+        "f1": 0.9916067146282974,
+        "met": true
+      },
+      "Jev + Platt (fit on calibration)": {
+        "threshold": 0.91,
+        "calls": 205,
+        "f1": 0.9857142857142858,
+        "met": false
+      },
+      "Jev two-sided (lo<p<hi)": {
+        "threshold": [
+          0.1,
+          0.5
+        ],
+        "calls": 164,
+        "f1": 0.9787485242030697,
+        "met": false
+      },
+      "Random (same calls)": {
+        "calls": 458,
+        "f1": 0.9645060583935297,
+        "met_rate": 0.0
+      }
+    }
+  ],
+  "hindsight_calls": [
+    {
+      "delta_f1_points": 0.0,
+      "goal_test_f1": 1.0,
+      "Jev raw confidence": 1117,
+      "Jev + Platt": 1118,
+      "Random (median of 50)": 1135
+    },
+    {
+      "delta_f1_points": 0.25,
+      "goal_test_f1": 0.9975,
+      "Jev raw confidence": 696,
+      "Jev + Platt": 499,
+      "Random (median of 50)": 1092
+    },
+    {
+      "delta_f1_points": 0.5,
+      "goal_test_f1": 0.995,
+      "Jev raw confidence": 513,
+      "Jev + Platt": 434,
+      "Random (median of 50)": 1052
+    },
+    {
+      "delta_f1_points": 1.0,
+      "goal_test_f1": 0.99,
+      "Jev raw confidence": 423,
+      "Jev + Platt": 279,
+      "Random (median of 50)": 952
+    }
+  ],
+  "bootstrap_f1_diff": {
+    "Strong alone minus Jev": {
+      "mean": 0.060671982983791124,
+      "ci95": [
+        0.04915745656966395,
+        0.0724458204334365
+      ]
+    },
+    "Cascade (conf < 0.90) minus Jev": {
+      "mean": 0.05347222432371367,
+      "ci95": [
+        0.04241157352570218,
+        0.06493720673594018
+      ]
+    },
+    "Cascade (conf < 0.80) minus Jev": {
+      "mean": 0.043816994107682035,
+      "ci95": [
+        0.03372573723969936,
+        0.05417278126927668
+      ]
+    }
+  },
+  "calibration": {
+    "ece_raw_test": 0.09471566054243223,
+    "ece_platt_test": 0.030161961259968322,
+    "brier_raw_test": 0.07370551181102362,
+    "brier_platt_test": 0.05956508762676217
+  },
+  "sweep": {
+    "calls": [
+      0,
+      28,
+      57,
+      85,
+      114,
+      142,
+      171,
+      200,
+      228,
+      257,
+      285,
+      314,
+      342,
+      371,
+      400,
+      428,
+      457,
+      485,
+      514,
+      542,
+      571,
+      600,
+      628,
+      657,
+      685,
+      714,
+      742,
+      771,
+      800,
+      828,
+      857,
+      885,
+      914,
+      942,
+      971,
+      1000,
+      1028,
+      1057,
+      1085,
+      1114,
+      1143
+    ],
+    "f1_confidence": [
+      0.9393010423053342,
+      0.947239263803681,
+      0.9546568627450981,
+      0.9602932193036041,
+      0.960927960927961,
+      0.9634146341463414,
+      0.968408262454435,
+      0.9733009708737864,
+      0.9757869249394673,
+      0.9776164549304295,
+      0.9794685990338164,
+      0.9825195901145268,
+      0.983132530120482,
+      0.9867788461538461,
+      0.9886022795440912,
+      0.9904191616766467,
+      0.9916067146282974,
+      0.9922109047333733,
+      0.995221027479092,
+      0.995221027479092,
+      0.9958208955223881,
+      0.9964200477326969,
+      0.9964200477326969,
+      0.9964200477326969,
+      0.9964200477326969,
+      0.9976162097735399,
+      0.9982132221560452,
+      0.9988095238095238,
+      0.9988095238095238,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      0.9994044073853484,
+      1.0
+    ],
+    "f1_random": [
+      0.9393010423053341,
+      0.9409655940453614,
+      0.9423458169986073,
+      0.9437770149676546,
+      0.9454598691537163,
+      0.9471180317776546,
+      0.9487170202660726,
+      0.9503074355587485,
+      0.9511845434538334,
+      0.9530402826602282,
+      0.9548812146461465,
+      0.9561071158157501,
+      0.9582298947617758,
+      0.9593651974833826,
+      0.9607733006484332,
+      0.9621116128998412,
+      0.9644028814227709,
+      0.9658173930980819,
+      0.9671598948362053,
+      0.968994020739192,
+      0.9696064099084176,
+      0.9717697432935729,
+      0.9731268091251537,
+      0.9739130196483139,
+      0.9763491076313467,
+      0.9778215405874506,
+      0.9787650316683311,
+      0.9806310511737232,
+      0.981870748310114,
+      0.9840767104871224,
+      0.9858317285619971,
+      0.9866299361242894,
+      0.9882569377902388,
+      0.9893266121094787,
+      0.9911894288441077,
+      0.9924734854093983,
+      0.9940203702350506,
+      0.9952319550721904,
+      0.9967884243616548,
+      0.9982225317819325,
+      1.0
+    ]
+  }
+}
