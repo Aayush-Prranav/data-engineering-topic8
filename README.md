@@ -14,14 +14,47 @@ Semantic filters find records by meaning rather than keywords. Running a strong 
 
 Both parts are complete.
 
-- **Part A:** the Movies dataset, the Jev runs and the offline routing analysis.
-- **Part B:** the stronger-model fallback with DeepSeek V4 Flash, Claude Haiku 4.5 and Claude Sonnet 5.5. It covers the cascade, the router comparison and the matched-quality analysis.
+On 1,133 test reviews, Jev alone reaches 93.93 F1. Claude Sonnet 5.5 asked the Fresh question, the stronger model chosen on validation, reaches 95.65 F1 and costs $0.77. The cascade at `confidence < 0.90` sends 43% of reviews to Sonnet and reaches 95.45 F1 for $0.45. The gain over Jev is +1.52 F1, with a 95% interval of +0.53 to +2.58.
 
-The stronger model was chosen on validation: Claude Sonnet 5.5, asked whether the critic gave the film an overall positive (Fresh) rating. On test, the cascade at `confidence < 0.90` sends 44% of reviews to it and reaches 95.35 F1. Jev alone reaches 93.90, and Sonnet alone 95.55 at 1.7 times the cascade's cost.
+## What is in this repository
+
+### Part A: data, Jev and routing rules
+
+Linus Lu built Part A. He froze the dataset, ran Jev on every review, and locked the routing thresholds on validation.
+
+| File or folder | What it is |
+| --- | --- |
+| `prepare.py` | Builds the frozen Movies dataset from SemBench, with hash checks and splits that never put one film in two splits |
+| `collector/` | The Jev client, a resumable SQLite ledger, the run loop and the CSV export |
+| `analyze.py` | Offline analysis of Jev's answers and the routing thresholds; `--verify` rechecks the results |
+| `movies_positive.csv` | Jev's scored answer for every review, without review text |
+| `movies_provenance.zip` | Maps each record to its SemBench source review, with checksums |
+| `results.json` | Part A's aggregate results |
+| `PART_A.md`, `HANDOFF.md`, `SCHEMA.md`, `Part_A_Handoff.pdf` | Part A documentation, the handoff to Part B and the CSV schema |
+
+### Part B: stronger models, cascade and comparison
+
+Aayush Pranav Chandrashekar built Part B. He collected answers from stronger models, built the cascade, compared routers and made the presentation charts. Everything is in [`partb/`](partb/README.md).
+
+| File or folder | What it is |
+| --- | --- |
+| `partb/build_inputs.py` | Rebuilds review text from SemBench's public file, keeping only hash-verified reviews |
+| `partb/strong.py` | Collects one stronger-model answer per review: DeepSeek, Claude or a local Ollama model. It is resumable and asks for the key at a hidden prompt |
+| `partb/analyze_b.py` | Compares Jev, the stronger model and the cascade, plus router comparisons, calibration, matched quality and bootstrap intervals |
+| `partb/compare_models.py` | Compares every stronger model and its cascade on the same reviews, including validation scores and agreement |
+| `partb/make_slide_charts.py` | Builds the five presentation charts |
+| `partb/run_*.bat` | One-click Windows runs for DeepSeek, Claude Haiku and Claude Sonnet |
+| `partb/data/` | Each stronger model's answers, without review text. Every Part B table rebuilds from these offline |
+| `partb/out/compare/` | The cross-model comparison table and chart |
+| `partb/out/<model>/` | Per-model tables, the routing curve and calibration plots |
+| `partb/out/slides/` | The five 16:9 presentation charts |
+| `partb/README.md` | Part B results, how to reproduce them and method notes |
+
+Both parts keep review text out of Git. To rebuild everything offline, see [Handoff and offline verification](HANDOFF.md) for Part A and [Part B](partb/README.md#reproduce-the-tables-offline) for Part B.
+
+## Links
 
 - [Part A: data, Jev pipeline and results](PART_A.md)
 - [Part B: stronger models, cascade and comparison](partb/README.md)
-- [Aggregate results](results.json) · [Model comparison](partb/out/compare/compare.md)
-- [Scored CSV schema](SCHEMA.md)
-- [Handoff and offline verification](HANDOFF.md)
-- [Scored Movies results](movies_positive.csv)
+- [Model comparison](partb/out/compare/compare.md) · [Presentation charts](partb/out/slides/)
+- [Aggregate Part A results](results.json) · [Scored CSV schema](SCHEMA.md)

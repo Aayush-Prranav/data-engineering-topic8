@@ -8,18 +8,18 @@ Every review gets one stronger-model answer. The cascade then keeps Jev's answer
 
 ## Results at a glance
 
-The stronger model was chosen on validation: Claude Sonnet 5.5, asked about the critic's overall Fresh verdict. These are its results on 1,139 test reviews:
+The stronger model was chosen on validation: Claude Sonnet 5.5, asked about the critic's overall Fresh verdict. These are its results on the 1,133 test reviews that every model answered:
 
 | System | Accuracy | F1 | Stronger-model calls | Cost (USD) |
 | --- | ---: | ---: | ---: | ---: |
-| Jev alone | 91.31% | 93.90 | 0 | 0.015 |
-| Sonnet 5.5 alone | 93.59% | 95.55 | 1,139 (100%) | 0.780 |
-| Cascade, confidence < 0.90 | 93.33% | 95.35 | 496 (44%) | 0.460 |
-| Cascade, confidence < 0.80 | 92.98% | 95.10 | 318 (28%) | 0.342 |
+| Jev alone | 91.35% | 93.93 | 0 | 0.015 |
+| Sonnet 5.5 alone | 93.73% | 95.65 | 1,133 (100%) | 0.768 |
+| Cascade, confidence < 0.90 | 93.47% | 95.45 | 490 (43%) | 0.449 |
+| Cascade, confidence < 0.80 | 93.12% | 95.19 | 312 (28%) | 0.331 |
 
-A paired bootstrap shows the cascade at 0.90 beats Jev alone by +1.46 F1. The 95% interval is +0.38 to +2.47.
+A paired bootstrap shows the cascade at 0.90 beats Jev alone by +1.52 F1, with a 95% interval of +0.53 to +2.58.
 
-DeepSeek V4 Flash, Claude Haiku 4.5, and Sonnet 5.5 asked the original question all score 94.3–94.6 F1. None differs significantly from Jev alone. Their cascades still agree with their own stronger model on 99.6–100% of test reviews while routing only 28–44% of them.
+DeepSeek V4 Flash, Claude Haiku 4.5, and Sonnet 5.5 asked the original question all score 94.3–94.6 F1. None differs significantly from Jev alone. Their cascades still agree with their own stronger model on 99.2–100% of test reviews while routing only 28–43% of them.
 
 See [out/compare/compare.md](out/compare/compare.md) for the full comparison, and one folder per model under `out/` for the details.
 
